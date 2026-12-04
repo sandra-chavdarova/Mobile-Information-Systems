@@ -33,7 +33,9 @@ class ExamCard extends StatelessWidget {
                   const Icon(Icons.calendar_month, size: 16),
                   const SizedBox(width: 8),
                   Text(
-                    '${exam.dateTime.day}.${exam.dateTime.month}.${exam.dateTime.year}',
+                    '${exam.dateTime.day.toString().padLeft(2, '0')}.'
+                        '${exam.dateTime.month.toString().padLeft(2, '0')}.'
+                        '${exam.dateTime.year}',
                     style: TextStyle(fontSize: 15),
                   ),
                 ],

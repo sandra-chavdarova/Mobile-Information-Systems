@@ -15,7 +15,7 @@ class ExamDetailsCard extends StatelessWidget {
 
     return Card(
       elevation: 3,
-      shadowColor: Colors.deepPurple.withOpacity(0.25),
+      shadowColor: Colors.grey,
       margin: const EdgeInsets.all(20),
       child: Padding(
         padding: const EdgeInsets.all(24),
@@ -27,22 +27,27 @@ class ExamDetailsCard extends StatelessWidget {
             children: [
               Text(
                 exam.subject,
-                style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                style: const TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               const Divider(height: 30),
               Row(
                 children: [
-                  Icon(Icons.calendar_month, size: 16,),
+                  Icon(Icons.calendar_month, size: 16),
                   const SizedBox(width: 8),
                   Text(
-                    'Датум: ${exam.dateTime.day}.${exam.dateTime.month}.${exam.dateTime.year}',
+                    'Датум: ${exam.dateTime.day.toString().padLeft(2, '0')}.'
+                        '${exam.dateTime.month.toString().padLeft(2, '0')}.'
+                        '${exam.dateTime.year}',
                     style: TextStyle(fontSize: 15),
                   ),
                 ],
               ),
               Row(
                 children: [
-                  Icon(Icons.access_time, size: 16,),
+                  Icon(Icons.access_time, size: 16),
                   const SizedBox(width: 8),
                   Text(
                     'Време: ${exam.dateTime.hour}:${exam.dateTime.minute.toString().padLeft(2, '0')}',
@@ -53,7 +58,7 @@ class ExamDetailsCard extends StatelessWidget {
               const SizedBox(height: 12),
               Row(
                 children: [
-                  Icon(Icons.meeting_room, size: 16,),
+                  Icon(Icons.meeting_room, size: 16),
                   const SizedBox(width: 8),
                   const Text(
                     'Простории:',
