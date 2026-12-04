@@ -1,17 +1,12 @@
-# mobile_information_systems
+# Лабораториска вежба 1
 
-A new Flutter project.
+- Почетен екран
+<img width="1080" height="2249" alt="homepage" src="https://github.com/user-attachments/assets/fd3ca40e-48fc-4e6f-8d0a-5c8d515738f2" />
 
-## Getting Started
 
-This project is a starting point for a Flutter application.
+- Целосен почетен екран
+<img width="1080" height="3802" alt="full homepage" src="https://github.com/user-attachments/assets/3a8cc8a6-0199-4fa3-b72b-fa12dfa6ceac" />
 
-A few resources to get you started if this is your first Flutter project:
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- Детали за одреден испит
+<img width="1080" height="2254" alt="details" src="https://github.com/user-attachments/assets/d840b9f1-46ba-4ec0-a0f5-27a9dbf330b8" />
