@@ -2,10 +2,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/category.dart';
 import '../services/meal_service.dart';
-import '../widgets/category_card.dart';
+import '../widgets/category_list.dart';
 import 'meals.dart';
 import 'meal_details.dart';
 import '../widgets/random_meal.dart';
+import '../widgets/search_field.dart';
 
 class CategoriesScreen extends StatefulWidget {
   const CategoriesScreen({super.key});
@@ -40,21 +41,10 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
           ? const Center(child: CircularProgressIndicator())
           : Column(
               children: [
-                Padding(
-                  padding: const EdgeInsets.all(12.0),
-                  child: TextField(
-                    controller: _searchController,
-                    decoration: InputDecoration(
-                      hintText: 'Search categories by name...',
-                      prefixIcon: const Icon(Icons.search),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                    ),
-                    onChanged: (value) {
-                      _filterCategories(value);
-                    },
-                  ),
+                SearchField(
+                  controller: _searchController,
+                  hintText: 'Search categories by name...',
+                  onChanged: _filterCategories,
                 ),
                 Expanded(
                   child: _filteredCategories.isEmpty
@@ -64,22 +54,15 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                             style: TextStyle(fontSize: 18),
                           ),
                         )
-                      : ListView.builder(
-                          itemCount: _filteredCategories.length,
-                          itemBuilder: (context, index) {
-                            final category = _filteredCategories[index];
-
-                            return CategoryCard(
-                              category: category,
-                              onTap: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) =>
-                                        MealsScreen(category: category),
-                                  ),
-                                );
-                              },
+                      : CategoryList(
+                          categories: _filteredCategories,
+                          onCategoryTap: (category) {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    MealsScreen(category: category),
+                              ),
                             );
                           },
                         ),

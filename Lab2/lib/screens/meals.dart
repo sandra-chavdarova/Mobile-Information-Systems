@@ -3,7 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '../models/category.dart';
 import '../models/meal.dart';
 import '../services/meal_service.dart';
-import '../widgets/meal_card.dart';
+import '../widgets/meals_grid.dart';
+import '../widgets/search_field.dart';
 import 'meal_details.dart';
 
 class MealsScreen extends StatefulWidget {
@@ -38,19 +39,10 @@ class _MealsScreenState extends State<MealsScreen> {
           ? const Center(child: CircularProgressIndicator())
           : Column(
               children: [
-                Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: TextField(
-                    controller: _searchController,
-                    decoration: InputDecoration(
-                      hintText: 'Search meals by name...',
-                      prefixIcon: const Icon(Icons.search),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                    ),
-                    onChanged: _filterMeals,
-                  ),
+                SearchField(
+                  controller: _searchController,
+                  hintText: 'Search meals by name...',
+                  onChanged: _filterMeals,
                 ),
                 Expanded(
                   child: _filteredMeals.isEmpty
@@ -60,28 +52,15 @@ class _MealsScreenState extends State<MealsScreen> {
                             style: TextStyle(fontSize: 18),
                           ),
                         )
-                      : GridView.builder(
-                          padding: const EdgeInsets.all(8),
-                          gridDelegate:
-                              const SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: 2,
-                                childAspectRatio: 0.75,
+                      : MealGrid(
+                          meals: _filteredMeals,
+                          onMealTap: (meal) {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    MealDetailsScreen(meal: meal),
                               ),
-                          itemCount: _filteredMeals.length,
-                          itemBuilder: (context, index) {
-                            final meal = _filteredMeals[index];
-
-                            return MealCard(
-                              meal: meal,
-                              onTap: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) =>
-                                        MealDetailsScreen(meal: meal),
-                                  ),
-                                );
-                              },
                             );
                           },
                         ),
