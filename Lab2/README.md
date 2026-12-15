@@ -13,7 +13,8 @@
 
 
 ## Информации за конкретно јадење од избраната категорија
-<img width="400" alt="meal details" src="https://github.com/user-attachments/assets/eff53b67-3da2-4708-8fe7-9be4c782d00f" />
+<img width="400" alt="meal details" src="https://github.com/user-attachments/assets/2c98e0b0-494b-412f-9c27-897981800ab6" />
+
 
 
 ## Пребарување на јадење од избраната категорија
