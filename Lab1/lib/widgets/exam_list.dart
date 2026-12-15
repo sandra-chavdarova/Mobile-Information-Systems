@@ -26,12 +26,7 @@ class ExamList extends StatelessWidget {
         return ExamCard(
           exam: exam,
           onTap: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => ExamDetailScreen(exam: exam),
-              ),
-            );
+            Navigator.pushNamed(context, '/details', arguments: exam);
           },
         );
       },

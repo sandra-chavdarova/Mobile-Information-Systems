@@ -3,8 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import '../models/category.dart';
 import '../services/meal_service.dart';
 import '../widgets/category_list.dart';
-import 'meals.dart';
-import 'meal_details.dart';
 import '../widgets/random_meal.dart';
 import '../widgets/search_field.dart';
 
@@ -57,12 +55,10 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                       : CategoryList(
                           categories: _filteredCategories,
                           onCategoryTap: (category) {
-                            Navigator.push(
+                            Navigator.pushNamed(
                               context,
-                              MaterialPageRoute(
-                                builder: (context) =>
-                                    MealsScreen(category: category),
-                              ),
+                              '/meals',
+                              arguments: category,
                             );
                           },
                         ),
@@ -101,10 +97,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
     final meal = await _mealService.getRandomMeal();
 
     if (meal != null && mounted) {
-      Navigator.push(
-        context,
-        MaterialPageRoute(builder: (context) => MealDetailsScreen(meal: meal)),
-      );
+      Navigator.pushNamed(context, '/details', arguments: meal);
     }
   }
 }

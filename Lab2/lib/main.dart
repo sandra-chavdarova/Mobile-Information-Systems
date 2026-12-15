@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'screens/categories.dart';
+import 'screens/meals.dart';
+import 'screens/meal_details.dart';
 
 void main() {
   runApp(const MyApp());
@@ -23,7 +25,12 @@ class MyApp extends StatelessWidget {
         cardTheme: CardThemeData(color: Colors.purple.shade50),
         useMaterial3: true,
       ),
-      home: const CategoriesScreen(),
+      initialRoute: '/',
+      routes: {
+        '/': (context) => const CategoriesScreen(),
+        '/meals': (context) => const MealsScreen(),
+        '/details': (context) => const MealDetailsScreen(),
+      },
     );
   }
 }

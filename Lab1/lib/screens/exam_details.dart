@@ -1,17 +1,15 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../models/exam.dart';
 import '../widgets/exam_details.dart';
 
 class ExamDetailScreen extends StatelessWidget {
-  final Exam exam;
-
-  const ExamDetailScreen({
-    super.key,
-    required this.exam,
-  });
+  const ExamDetailScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final exam = ModalRoute.of(context)!.settings.arguments as Exam;
+
     return Scaffold(
       backgroundColor: Colors.purple[50],
       appBar: AppBar(

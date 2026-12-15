@@ -13,7 +13,13 @@ class ExamCard extends StatelessWidget {
     final isPast = exam.dateTime.isBefore(DateTime.now());
 
     return GestureDetector(
-      onTap: onTap,
+      onTap: () {
+        Navigator.pushNamed(
+          context,
+          '/details',
+          arguments: exam,
+        );
+      },
       child: Card(
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadiusGeometry.circular(12),
@@ -46,7 +52,9 @@ class ExamCard extends StatelessWidget {
                   const Icon(Icons.access_time, size: 16),
                   const SizedBox(width: 8),
                   Text(
-                    '${exam.dateTime.hour}:${exam.dateTime.minute.toString().padLeft(2, '0')}',
+                    '${exam.dateTime.hour}:${exam.dateTime.minute
+                        .toString()
+                        .padLeft(2, '0')}',
                     style: TextStyle(fontSize: 15),
                   ),
                 ],

@@ -5,9 +5,7 @@ import '../services/meal_service.dart';
 import '../widgets/meal_details_card.dart';
 
 class MealDetailsScreen extends StatefulWidget {
-  final Meal meal;
-
-  const MealDetailsScreen({super.key, required this.meal});
+  const MealDetailsScreen({super.key});
 
   @override
   State<MealDetailsScreen> createState() => _MealDetailsScreenState();
@@ -19,33 +17,44 @@ class _MealDetailsScreenState extends State<MealDetailsScreen> {
   Meal? _meal;
   bool _isLoading = true;
 
-  @override
-  void initState() {
-    super.initState();
-    _loadMealDetails();
-  }
+  late Meal selectedMeal;
+
+  bool _hasLoaded = false;
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(widget.meal.name)),
-      body: _isLoading
-          ? const Center(child: CircularProgressIndicator())
-          : _meal == null
-          ? const Center(child: Text('Could not load meal details'))
-          : SingleChildScrollView(
-              padding: const EdgeInsets.all(12),
-              child: MealDetailsCard(meal: _meal!),
-            ),
-    );
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    if (!_hasLoaded) {
+      _hasLoaded = true;
+
+      selectedMeal = ModalRoute.of(context)!.settings.arguments as Meal;
+
+      _loadMealDetails();
+    }
   }
 
-  void _loadMealDetails() async {
-    final meal = await _mealService.getMealDetails(widget.meal.id);
+  Future<void> _loadMealDetails() async {
+    final meal = await _mealService.getMealDetails(selectedMeal.id);
+
+    if (!mounted) return;
 
     setState(() {
       _meal = meal;
       _isLoading = false;
     });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(title: Text(selectedMeal.name)),
+      body: _isLoading
+          ? const Center(child: CircularProgressIndicator())
+          : _meal == null
+          ? const Center(child: Text('Could not load meal details'))
+          : MealDetailsCard(meal: _meal!),
+    );
   }
 }

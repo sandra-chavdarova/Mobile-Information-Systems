@@ -4,14 +4,15 @@ import '../models/meal.dart';
 
 class MealCard extends StatelessWidget {
   final Meal meal;
-  final VoidCallback onTap;
 
-  const MealCard({super.key, required this.meal, required this.onTap});
+  const MealCard({super.key, required this.meal});
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: onTap,
+      onTap: () {
+        Navigator.pushNamed(context, '/details', arguments: meal);
+      },
       child: Card(
         margin: const EdgeInsets.all(8),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),

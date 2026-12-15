@@ -5,9 +5,8 @@ import 'meal_card.dart';
 
 class MealGrid extends StatelessWidget {
   final List<Meal> meals;
-  final Function(Meal) onMealTap;
 
-  const MealGrid({super.key, required this.meals, required this.onMealTap});
+  const MealGrid({super.key, required this.meals});
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +20,7 @@ class MealGrid extends StatelessWidget {
       itemBuilder: (context, index) {
         final meal = meals[index];
 
-        return MealCard(meal: meal, onTap: () => onMealTap(meal));
+        return MealCard(meal: meal);
       },
     );
   }
