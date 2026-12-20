@@ -22,6 +22,7 @@ class MealGrid extends StatelessWidget {
 
         return MealCard(meal: meal);
       },
+      physics: const BouncingScrollPhysics(),
     );
   }
 }
