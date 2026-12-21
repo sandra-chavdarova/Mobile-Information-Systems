@@ -48,7 +48,7 @@ class NotificationService {
       if (notification != null) {
         await _notifications.show(
           id: 3,
-          title: notification.title ?? 'TheMealDB',
+          title: notification.title ?? 'Meal Inspiration',
           body: notification.body ?? 'You have a new notification!',
           notificationDetails: _notificationDetails(),
           payload: 'random_meal',
@@ -95,14 +95,14 @@ class NotificationService {
   Future<void> showTestNotification() async {
     await _notifications.show(
       id: 1,
-      title: 'TheMealDB',
+      title: 'Meal Inspiration',
       body: 'Open the app and discover a new recipe!',
       notificationDetails: _notificationDetails(),
       payload: 'random_meal',
     );
   }
 
-  Future<void> scheduleDailyReminder({int hour = 12, int minute = 0}) async {
+  Future<void> scheduleDailyReminder({int hour = 18, int minute = 39}) async {
     final now = tz.TZDateTime.now(tz.local);
 
     var scheduledDate = tz.TZDateTime(
@@ -121,7 +121,7 @@ class NotificationService {
     await _notifications.zonedSchedule(
       id: _notificationId,
       title: 'Recipe of the day!',
-      body: 'Open TheMealDB and discover a new random recipe!',
+      body: 'Open Meal Inspiration and discover a new random recipe!',
       scheduledDate: scheduledDate,
       notificationDetails: _notificationDetails(),
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
