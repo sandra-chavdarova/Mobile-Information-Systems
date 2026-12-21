@@ -15,6 +15,10 @@
 ## Информации за конкретно јадење од избраната категорија
 <img width="400" alt="meal_details" src="https://github.com/user-attachments/assets/369a843a-4d1a-457a-abad-3e59e6b3da7f" />
 
+## Нотификации
+<img width="400" alt="notifications" src="https://github.com/user-attachments/assets/15f7ad06-e48d-40c8-9ab0-9e06992fd064" />
+
+
 
 
 
