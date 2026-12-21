@@ -102,7 +102,7 @@ class NotificationService {
     );
   }
 
-  Future<void> scheduleDailyReminder({int hour = 18, int minute = 39}) async {
+  Future<void> scheduleDailyReminder({int hour = 12, int minute = 0}) async {
     final now = tz.TZDateTime.now(tz.local);
 
     var scheduledDate = tz.TZDateTime(
