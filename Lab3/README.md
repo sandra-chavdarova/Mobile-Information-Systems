@@ -1,33 +1,26 @@
 # Лабораториска вежба 3
 
-[//]: # (## Почетен екран &#40;категории&#41;)
+## Почетен екран (категории)
+<img width="400" alt="categories" src="https://github.com/user-attachments/assets/fdc73ffa-3a51-40c6-b7a1-ad032dbf6fe9" />
 
-[//]: # (<img width="400" alt="categories" src="https://github.com/user-attachments/assets/81a83bd8-c4c7-41fd-95d5-4d55ee53f24c" />)
 
-[//]: # ()
-[//]: # ()
-[//]: # (## Пребарување на категорија)
+## Јадења од конкретна категорија
+<img width="400" alt="meals" src="https://github.com/user-attachments/assets/6fb60281-aae7-4dbb-861f-b9755ed48b75" />
 
-[//]: # (<img width="400" alt="categories search" src="https://github.com/user-attachments/assets/952901d8-b935-44d8-9772-51c13d4ddac9" />)
 
-[//]: # ()
-[//]: # ()
-[//]: # (## Јадења од конкретна категорија)
+## Омилени јадења
+<img width="400" alt="favorite_meals" src="https://github.com/user-attachments/assets/eb23df04-57ef-489f-9287-7abecec44e30" />
 
-[//]: # (<img width="400" alt="meals" src="https://github.com/user-attachments/assets/df57eebf-a65e-431e-9d5c-b7ef1bd65726" />)
 
-[//]: # ()
-[//]: # ()
-[//]: # (## Информации за конкретно јадење од избраната категорија)
+## Информации за конкретно јадење од избраната категорија
+<img width="400" alt="meal_details" src="https://github.com/user-attachments/assets/369a843a-4d1a-457a-abad-3e59e6b3da7f" />
 
-[//]: # (<img width="400" alt="meal details" src="https://github.com/user-attachments/assets/2c98e0b0-494b-412f-9c27-897981800ab6" />)
+## Нотификации
+<img width="400" alt="notifications" src="https://github.com/user-attachments/assets/15f7ad06-e48d-40c8-9ab0-9e06992fd064" />
 
-[//]: # ()
-[//]: # ()
-[//]: # ()
-[//]: # (## Пребарување на јадење од избраната категорија)
 
-[//]: # (<img width="400" alt="meal search" src="https://github.com/user-attachments/assets/fda078fb-0482-4988-a5f5-b8695e18506d" />)
+
+
 
 
 
