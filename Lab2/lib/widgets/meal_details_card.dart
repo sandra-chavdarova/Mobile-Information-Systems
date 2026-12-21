@@ -14,6 +14,7 @@ class MealDetailsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
+      physics: const BouncingScrollPhysics(),
       child: Column(
         children: [
           DetailImage(image: meal.image),

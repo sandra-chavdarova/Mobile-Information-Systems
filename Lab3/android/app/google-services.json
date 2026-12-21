@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "592241987645",
+    "project_id": "themealdb-655f9",
+    "storage_bucket": "themealdb-655f9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:592241987645:android:411ba8bcb7b742fcbb5a54",
+        "android_client_info": {
+          "package_name": "com.example.lab3"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBL9848o-43x14Xqg0NFCcK4Ng5_YY8Cks"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

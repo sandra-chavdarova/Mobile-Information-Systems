@@ -1,0 +1,22 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "themealdb-655f9",
+          "appId": "1:592241987645:android:411ba8bcb7b742fcbb5a54",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "themealdb-655f9",
+          "configurations": {
+            "android": "1:592241987645:android:411ba8bcb7b742fcbb5a54",
+            "ios": "1:592241987645:ios:0e246d182fca8bc9bb5a54"
+          }
+        }
+      }
+    }
+  }
+}

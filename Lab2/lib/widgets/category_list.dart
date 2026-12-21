@@ -25,6 +25,7 @@ class CategoryList extends StatelessWidget {
           onTap: () => onCategoryTap(category),
         );
       },
+      physics: const BouncingScrollPhysics(),
     );
   }
 }
